@@ -941,16 +941,19 @@ footer [data-footer-block-type="Text"] p {
     object-position: left center !important;
   }
 }
-/* Mobil: logo gizli, linkler ortada alt alta (sola hizali), geri kalan her sey ortali */
+/* Mobil: logo gizli, linkler ortada iki sutun (panel sirasiyla sol 3: Genel/Finansal/Bonus, sag 2: KYC/Lisans), geri kalan her sey ortali */
 @media (max-width: 767px) {
   footer [data-footer-block-type="Media"]:has(a[aria-label="/"]) {
     display: none !important;
   }
   footer [data-footer-block-type="Navigation"] nav {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    width: max-content !important;
-    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, max-content) !important;
+    justify-content: center !important;
+    justify-items: start !important;
+    grid-template-rows: repeat(3, auto) !important;
+    grid-auto-flow: column !important;
+    column-gap: 40px !important;
   }
   footer [data-footer-block-type="Media"] .keen-slider {
     justify-content: center !important;
