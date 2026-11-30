@@ -1291,8 +1291,9 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
   }
 }
 
-/* ===== Promosyon detay: kural metninin arkasindaki pageskin blurlansin ===== */
-[data-mj="promotion-details"] > div:not([data-mj="promotion-header"]) {
+/* ===== Promosyon detay + yasal sayfalar: kural metninin arkasindaki pageskin blurlansin ===== */
+[data-mj="promotion-details"] > div:not([data-mj="promotion-header"]),
+[data-mj="info-page-content"] {
   background: rgba(5, 12, 38, 0.5) !important;
   backdrop-filter: blur(2px) !important;
   -webkit-backdrop-filter: blur(2px) !important;
@@ -1313,6 +1314,85 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
 }
 [data-mj="promotion-details"] li p:has(strong) {
   padding-bottom: 4px !important;
+}
+
+/* ===== Yasal sayfalar (Genel Kurallar, Finansal, Bonus, KYC): tek tip duzen =====
+   Panel metni: <h3> bolum basligi + <ol> maddeler (gerekirse <p> aciklama, madde icinde <ul>).
+   Numaralari CSS veriyor (1., 1.1); panelde elle numara yazilmaz, araya madde girince kendisi kayar. */
+[data-mj="info-page-content"] {
+  counter-reset: bolum !important;
+}
+[data-mj="info-page-content"] h3 {
+  counter-increment: bolum !important;
+  margin: 20px 0 10px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+  color: #fdbb10 !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  line-height: 1.4 !important;
+}
+[data-mj="info-page-content"] h3:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+[data-mj="info-page-content"] h3::before {
+  content: counter(bolum) ". ";
+}
+[data-mj="info-page-content"] p {
+  margin: 0 0 8px !important;
+}
+[data-mj="info-page-content"] ol {
+  list-style: none !important;
+  counter-reset: madde !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+[data-mj="info-page-content"] ol > li {
+  list-style: none !important;
+  counter-increment: madde !important;
+  position: relative !important;
+  margin: 0 0 8px !important;
+  padding-left: 48px !important;
+}
+[data-mj="info-page-content"] ol > li::before {
+  content: counter(bolum) "." counter(madde);
+  position: absolute;
+  left: 0;
+  color: #ffd45e;
+  font-weight: 600;
+}
+[data-mj="info-page-content"] li > p {
+  margin: 0 !important;
+}
+[data-mj="info-page-content"] ul {
+  list-style: disc !important;
+  margin: 4px 0 0 !important;
+  padding-left: 20px !important;
+}
+[data-mj="info-page-content"] ul > li {
+  list-style: disc !important; /* site li'lerde isareti kapatiyor */
+  margin: 2px 0 !important;
+}
+[data-mj="info-page-content"] ul > li::marker {
+  color: #fdbb10;
+}
+/* panele yapistirirken gelen satir ici renk/boyut/yazi tipi tek tipi bozmasin (eski sayfalardaki mavi basliklar buydu) */
+[data-mj="info-page-content"] [style] {
+  color: inherit !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+  background-color: transparent !important;
+}
+@media (max-width: 768px) {
+  [data-mj="info-page-content"] {
+    padding: 16px !important;
+  }
+  [data-mj="info-page-content"] h3 {
+    font-size: 16px !important;
+  }
 }
 
 /* ===== Web: kisayol butonlari ile kategori kartlarinin yeri degisti ===== */
