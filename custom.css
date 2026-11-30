@@ -1305,12 +1305,17 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
 
 /* ===== Promosyon detay: numarali altin kartlar (musterinin ornek tasarimi, 01.12 secilen: sari) =====
    Panel metni: <ol> icinde her bolum bir <li> = kart; ilk <p> baslik (<strong>), altinda <ul> maddeler.
-   Rozet numarasini CSS veriyor. Liste olan metinde dis koyu zemin kalkiyor, kartlar kendi zeminini tasiyor. */
-[data-mj="promotion-details"] > div:has(> ol) {
-  background: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  padding: 0 !important;
+   Rozet numarasini CSS veriyor. Dis koyu zemin (yukaridaki blur kurali) kartlarin arkasinda kaliyor. */
+/* eski metinlerde listeden once bos paragraf var (~28px): gorsel ile ilk kart arasi bosluk yariya insin.
+   ponytail: listeden onceki ilk paragraf hep bos varsayildi; bir bonusa giris metni yazilirsa bu kurali kaldir */
+[data-mj="promotion-details"] > div > p:first-child:has(+ ol) {
+  display: none !important;
+}
+/* mobilde promosyon ici gorsel gizli (baslik kaliyor) */
+@media (max-width: 768px) {
+  [data-mj="promotion-details"] [data-mj="promotion-layout"] {
+    display: none !important;
+  }
 }
 [data-mj="promotion-details"] ol {
   list-style: none !important;
