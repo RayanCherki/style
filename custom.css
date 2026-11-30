@@ -369,7 +369,8 @@ aside a,
 .app-ltr-rl0abu,
 .app-ltr-pri86d,
 [data-mj="sidebar"],
-[data-mj="social-links"] {
+[data-mj="social-links"],
+footer [data-footer-block-type="Social"] > div > div {
   --glass-bg: rgba(10, 18, 45, 0.58);
   --glass-bg-2: rgba(29, 42, 78, 0.48);
   --glass-hover: rgba(255, 255, 255, 0.10);
@@ -632,7 +633,8 @@ aside a,
   background: var(--glass-hover) !important;
 }
 
-[data-mj="social-links"] {
+[data-mj="social-links"],
+footer [data-footer-block-type="Social"] > div > div {
   display: inline-flex !important;
   align-items: center !important;
   gap: 16px !important;
@@ -645,7 +647,8 @@ aside a,
   width: -moz-fit-content !important;
   width: fit-content !important;
 }
-[data-mj="social-links"] > a {
+[data-mj="social-links"] > a,
+footer [data-footer-block-type="Social"] > div > div > a {
   flex: 0 0 auto !important;
   width: auto !important;
   min-width: 0 !important;
@@ -660,15 +663,18 @@ aside a,
   transition: transform 0.18s var(--glass-ease),
               opacity 0.18s var(--glass-ease) !important;
 }
-[data-mj="social-links"] > a:hover {
+[data-mj="social-links"] > a:hover,
+footer [data-footer-block-type="Social"] > div > div > a:hover {
   transform: translateY(-1px) !important;
   opacity: 0.85 !important;
 }
-[data-mj="social-links"] > a:focus-visible {
+[data-mj="social-links"] > a:focus-visible,
+footer [data-footer-block-type="Social"] > div > div > a:focus-visible {
   outline: 2px solid rgba(120, 170, 255, 0.85) !important;
   outline-offset: 2px !important;
 }
-[data-mj="social-links"] > a img {
+[data-mj="social-links"] > a img,
+footer [data-footer-block-type="Social"] > div > div > a img {
   width: 24px !important;
   height: 24px !important;
   max-width: none !important;
@@ -729,18 +735,6 @@ aside a,
   object-fit: contain !important;
 }
 
-[data-mj="footer-logo"] {
-  width: auto !important;
-  max-width: none !important;
-  height: auto !important;
-}
-[data-mj="footer-logo"] img {
-  height: 52px !important;
-  width: auto !important;
-  max-width: none !important;
-  object-fit: contain !important;
-}
-
 [data-mj="widget-fixed-image-banner"] ~ [data-mj="widget-fixed-image-banner"] [data-mj="widget-fixed-image-banner-container"] {
   max-width: 140px !important;
   border-radius: 0 !important;
@@ -767,12 +761,6 @@ aside a,
 .app-ltr-pri86d a.app-ltr-3860w8 img {
   transform: scale(1.2) !important;
   transform-origin: center center !important;
-}
-
-@media (max-width: 768px) {
-  [data-mj="footer-logo"] {
-    display: none !important;
-  }
 }
 
 /* App indirme rozetleri (App Store + Google Play) - uygulama linkine gore scope, sponsor/lisans etkilenmez */
@@ -912,31 +900,68 @@ main > *:not(:has(a[href*="uygulama.marinacasinovip.com"])) {
   }
 }
 
-/* Footer nav linkleri: yazi basinda, soluklasarak biten sari cizgi */
-[data-mj="footer-nav-item"] a.sl-navlink {
-  display: inline-block !important;
+/* Footer (30.11 panel blok yapisi): eski footer-* data-mj'ler kalkti, bloklar data-footer-block-type ile.
+   Linkler beyaz, yazi basinda soluklasarak biten sari cizgi; 4/10px dikey padding = eski link kutusu */
+footer [data-footer-block-type="Navigation"] .sl-navlink {
   position: relative !important;
+  padding: 4px 0 10px !important;
+  color: #fff !important;
 }
-[data-mj="footer-nav-item"] a.sl-navlink::after {
+footer [data-footer-block-type="Navigation"] .sl-navlink::after {
   content: "" !important;
   position: absolute !important;
-  left: 16px !important;
+  left: 0 !important;
   top: calc(50% + 0.55em) !important;
   width: 48px !important;
   height: 3px !important;
   border-radius: 2px !important;
   background: linear-gradient(90deg, #fdbb10 0%, rgba(253, 187, 16, 0) 100%) !important;
 }
-@media (max-width: 768px) {
-  [data-mj="footer-nav"] {
-    display: flex !important;
+/* panel metni beyaz yaziyor ama site satir ici rengi siliyor */
+footer [data-footer-block-type="Text"] p {
+  color: #fff !important;
+}
+@media (min-width: 768px) {
+  footer [data-footer-block-type="Navigation"] nav {
+    column-gap: clamp(16px, 1.8vw, 32px) !important;
+  }
+  /* ponytail: eski buyuk logo (52px) icin panel yerlesimini eziyor: logo 2 -> 4 kare, linkler 1 kare saga.
+     Panelde footer yerlesimi degisirse bu iki kurali guncelle. */
+  footer [data-footer-block-type="Media"]:has(a[aria-label="/"]) {
+    grid-column-end: span 4 !important;
+  }
+  footer [data-footer-block-type="Navigation"] {
+    grid-column-start: 6 !important;
+  }
+  footer [data-footer-block-type="Media"]:has(a[aria-label="/"]) img {
+    height: 52px !important;
+    width: auto !important;
+    max-width: calc(100% - 24px) !important; /* dar ekranda linklere yapismasin */
+    object-fit: contain !important;
+    object-position: left center !important;
+  }
+}
+/* Mobil: logo gizli, linkler ortada alt alta (sola hizali), geri kalan her sey ortali */
+@media (max-width: 767px) {
+  footer [data-footer-block-type="Media"]:has(a[aria-label="/"]) {
+    display: none !important;
+  }
+  footer [data-footer-block-type="Navigation"] nav {
     flex-direction: column !important;
     align-items: flex-start !important;
     width: max-content !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin: 0 auto !important;
   }
-  [data-mj="footer-nav-item"] a.sl-navlink { text-align: left !important; }
+  footer [data-footer-block-type="Media"] .keen-slider {
+    justify-content: center !important;
+  }
+  footer [data-footer-block-type="LanguagePicker"] > div > div > div,
+  footer [data-footer-block-type="Social"] > div > div {
+    margin: 0 auto !important;
+  }
+  footer [data-footer-block-type="Text"] p {
+    text-align: center !important;
+  }
 }
 
 /* Header bakiye: ikon + miktar kucult (web + mobil) */
@@ -1407,11 +1432,9 @@ body:has([data-mj="page-content"] iframe[src*="/api/rgs"]) [data-mj="bottom-nav"
   text-decoration-color: #fdbb10 !important;
 }
 
-/* Mobil: duyuru seridi acikken icerik basligin altinda kalmasin.
-   Platform sabit basligi serit yuksekligi kadar asagi kaydiriyor (translateY) ama sayfa icerigini
-   kaydirmiyor; banner'in ustu basligin altinda kaliyordu (bu hata incelmeden once de vardi).
-   Serit metni her telefonda (320-430px) en fazla 2 satira sigdirilip yukseklik 52px'e sabitlendi,
-   icerik de ayni miktar asagi itildi. Serit X ile kapatilinca element kalkar, bosluk da kalkar. */
+/* Mobil duyuru seridi: metin her telefonda (320-430px) en fazla 2 satir, yukseklik 52px.
+   Platform artik icerigi serit yuksekligi kadar kendisi asagi itiyor (30.11); bizim eski
+   44px padding telafimiz cift sayiliyor, baslik ile yan menu arasinda bosluk birakiyordu, kaldirildi. */
 @media (max-width: 768px) {
   [data-mj="announcement"] p {
     font-size: clamp(11px, 3.4vw, 14px) !important;
@@ -1420,13 +1443,6 @@ body:has([data-mj="page-content"] iframe[src*="/api/rgs"]) [data-mj="bottom-nav"
   [data-mj="announcement"] {
     min-height: 52px !important;
     box-sizing: border-box !important;
-  }
-  /* Seridi saran sabit kap, baslik yer tutucusunun hemen oncesinde. Serit varken kap dolu,
-     X ile kapatilinca bos kaliyor. :has() yerine :empty kullaniyoruz: iOS Safari body:has()
-     kuralini serit silinince guncellemiyordu, ust kisim bos kaliyordu.
-     44 = 52 serit - 8 (baslik-banner arasi 16 yerine 8px). */
-  [data-mj="header"] > div:first-child:not(:empty) + div {
-    padding-bottom: 44px !important;
   }
 }
 
