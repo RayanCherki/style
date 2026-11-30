@@ -941,7 +941,7 @@ footer [data-footer-block-type="Text"] p {
     object-position: left center !important;
   }
 }
-/* Mobil: logo gizli, linkler ortada iki sutun (panel sirasiyla sol 3: Genel/Finansal/Bonus, sag 2: KYC/Lisans), geri kalan her sey ortali */
+/* Mobil: logo gizli, linkler ortada iki sutun (Genel | KYC, Finansal | Bonus, Lisans 3. satirda ortada), geri kalan her sey ortali */
 @media (max-width: 767px) {
   footer [data-footer-block-type="Media"]:has(a[aria-label="/"]) {
     display: none !important;
@@ -951,9 +951,19 @@ footer [data-footer-block-type="Text"] p {
     grid-template-columns: repeat(2, max-content) !important;
     justify-content: center !important;
     justify-items: start !important;
-    grid-template-rows: repeat(3, auto) !important;
-    grid-auto-flow: column !important;
     column-gap: 40px !important;
+  }
+  footer [data-footer-block-type="Navigation"] a[href$="/kyc-politics"] {
+    grid-area: 1 / 2 !important;
+  }
+  footer [data-footer-block-type="Navigation"] a[href$="/bonus-rules"] {
+    grid-area: 2 / 2 !important;
+  }
+  /* Lisans panelde son sirada (sayfasi bos oldugu icin link degil span) */
+  footer [data-footer-block-type="Navigation"] .sl-navlink:last-child {
+    grid-row: 3 !important;
+    grid-column: 1 / -1 !important;
+    justify-self: center !important;
   }
   footer [data-footer-block-type="Media"] .keen-slider {
     justify-content: center !important;
