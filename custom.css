@@ -1303,19 +1303,103 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
   line-height: 1.75 !important;
 }
 
-/* Bolum arasi ayirici + bosluk (baslik gruplari kolay okunsun) */
-[data-mj="promotion-details"] li:has(strong) {
-  margin-top: 16px !important;
-  padding-top: 16px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+/* ===== Promosyon detay: numarali altin kartlar (musterinin ornek tasarimi, 01.12 secilen: sari) =====
+   Panel metni: <ol> icinde her bolum bir <li> = kart; ilk <p> baslik (<strong>), altinda <ul> maddeler.
+   Rozet numarasini CSS veriyor. Liste olan metinde dis koyu zemin kalkiyor, kartlar kendi zeminini tasiyor. */
+[data-mj="promotion-details"] > div:has(> ol) {
+  background: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
 }
-[data-mj="promotion-details"] li:first-child:has(strong) {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-  border-top: 0 !important;
+[data-mj="promotion-details"] ol {
+  list-style: none !important;
+  counter-reset: kart !important;
+  display: grid !important;
+  gap: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
-[data-mj="promotion-details"] li p:has(strong) {
-  padding-bottom: 4px !important;
+[data-mj="promotion-details"] ol > li {
+  counter-increment: kart !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 16px 18px !important;
+  border: 1px solid rgba(253, 187, 16, 0.30) !important;
+  border-radius: 14px !important;
+  background: rgba(10, 18, 45, 0.74) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  line-height: 1.6 !important;
+}
+[data-mj="promotion-details"] ol > li > p:first-child {
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  font-size: 16px !important;
+}
+[data-mj="promotion-details"] ol > li > p:first-child::before {
+  content: counter(kart);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 10px;
+  border-radius: 7px;
+  background: #fdbb10;
+  color: #0a122d;
+  font-size: 14px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+[data-mj="promotion-details"] ol > li > p:first-child strong {
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+[data-mj="promotion-details"] ol ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+[data-mj="promotion-details"] ol ul > li {
+  position: relative !important;
+  list-style: none !important;
+  margin: 6px 0 0 !important;
+  padding: 0 0 0 18px !important;
+}
+[data-mj="promotion-details"] ol ul > li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fdbb10;
+}
+[data-mj="promotion-details"] ol ul p {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  font-size: 14.5px !important;
+}
+[data-mj="promotion-details"] ol ul strong {
+  color: #fff !important;
+}
+/* panelden yapistirinca gelen satir ici renk/boyut tek tipi bozmasin */
+[data-mj="promotion-details"] ol [style] {
+  color: inherit !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+  background-color: transparent !important;
+}
+@media (max-width: 768px) {
+  [data-mj="promotion-details"] ol > li {
+    padding: 14px !important;
+  }
+  [data-mj="promotion-details"] ol > li > p:first-child {
+    font-size: 15px !important;
+  }
 }
 
 /* ===== Yasal sayfalar (Genel Kurallar, Finansal, Bonus, KYC): tek tip duzen =====
