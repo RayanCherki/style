@@ -1293,8 +1293,7 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
   }
 }
 
-/* ===== Promosyon detay + yasal sayfalar: kural metninin arkasindaki pageskin blurlansin ===== */
-[data-mj="promotion-details"] > div:not([data-mj="promotion-header"]),
+/* ===== Yasal sayfalar: metnin arkasindaki pageskin blurlansin (promosyon detayda 01.12'den beri yok, kartlar kendi zemininde) ===== */
 [data-mj="info-page-content"] {
   background: rgba(5, 12, 38, 0.5) !important;
   backdrop-filter: blur(2px) !important;
@@ -1305,8 +1304,8 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
 
 /* ===== Promosyon detay: numarali altin kartlar (musterinin ornek tasarimi, 01.12 secilen: sari) =====
    Panel metni: <ol> icinde her bolum bir <li> = kart; ilk <p> baslik (<strong>), altinda <ul> maddeler.
-   Rozet numarasini CSS veriyor. Dis koyu zemin (yukaridaki blur kurali) kartlarin arkasinda kaliyor. */
-/* eski metinlerde listeden once bos paragraf var (~28px): gorsel ile ilk kart arasi bosluk yariya insin.
+   Rozet numarasini CSS veriyor. Kartlarin arkasinda blur/koyu zemin yok (01.12 istek). */
+/* eski metinlerde listeden once bos paragraf var (~28px): gorsel ile ilk kart arasi bosluk 24px'te kalsin.
    ponytail: listeden onceki ilk paragraf hep bos varsayildi; bir bonusa giris metni yazilirsa bu kurali kaldir */
 [data-mj="promotion-details"] > div > p:first-child:has(+ ol) {
   display: none !important;
@@ -1322,7 +1321,7 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
   counter-reset: kart !important;
   display: grid !important;
   gap: 14px !important;
-  margin: 0 !important;
+  margin: 24px 0 0 !important;
   padding: 0 !important;
 }
 [data-mj="promotion-details"] ol > li {
