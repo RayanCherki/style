@@ -1390,16 +1390,20 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
 [data-mj="promotion-details"] ol ul strong {
   color: #fff !important;
 }
-/* kart icindeki tablo (sadakat, cekim guvence, cekim paylas: miktar -> odul) */
-[data-mj="promotion-details"] ol table {
-  width: 100% !important;
+/* kart icindeki tablo (sadakat, cekim guvence, cekim paylas: miktar -> odul).
+   Cerceve tablonun degil, panelin tabloyu sardigi div'in: tablonun kendi alt kenari bazi ekranlarda gorunmuyordu. */
+[data-mj="promotion-details"] ol li > div:has(> table) {
   max-width: 520px !important;
   margin: 12px 0 0 !important;
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
   border: 1px solid rgba(253, 187, 16, 0.30) !important;
   border-radius: 10px !important;
   overflow: hidden !important;
+}
+[data-mj="promotion-details"] ol table {
+  width: 100% !important;
+  margin: 0 !important;
+  border-collapse: collapse !important;
+  border: 0 !important;
 }
 [data-mj="promotion-details"] ol col {
   width: auto !important;
