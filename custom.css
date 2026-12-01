@@ -1390,6 +1390,47 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
 [data-mj="promotion-details"] ol ul strong {
   color: #fff !important;
 }
+/* kart icindeki tablo (sadakat, cekim guvence, cekim paylas: miktar -> odul) */
+[data-mj="promotion-details"] ol table {
+  width: 100% !important;
+  max-width: 520px !important;
+  margin: 12px 0 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid rgba(253, 187, 16, 0.30) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+[data-mj="promotion-details"] ol col {
+  width: auto !important;
+}
+[data-mj="promotion-details"] ol th,
+[data-mj="promotion-details"] ol td {
+  padding: 8px 14px !important;
+  text-align: left !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  font-style: normal !important;
+}
+[data-mj="promotion-details"] ol th {
+  background: rgba(253, 187, 16, 0.12) !important;
+  color: #fdbb10 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+[data-mj="promotion-details"] ol tr:last-child td {
+  border-bottom: 0 !important;
+}
+[data-mj="promotion-details"] ol td + td {
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+[data-mj="promotion-details"] ol th p,
+[data-mj="promotion-details"] ol td p {
+  margin: 0 !important;
+}
 /* panelden yapistirinca gelen satir ici renk/boyut tek tipi bozmasin */
 [data-mj="promotion-details"] ol [style] {
   color: inherit !important;
