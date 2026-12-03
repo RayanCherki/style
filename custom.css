@@ -2010,3 +2010,8 @@ button[role="tab"].app-ltr-6ew0xc {
 [role="alertdialog"] .app-ltr-lrwljn > p:last-child { color: #fdbb10 !important; }
 [role="alertdialog"] .app-ltr-13hiva0 > p:first-child { color: #aab2d1 !important; }
 [role="alertdialog"] .app-ltr-13hiva0 > p:last-child { color: #c6cce3 !important; }
+
+/* Ana sayfa pop-up: gorsel kendi oraninda acilsin (platform her gorseli 3:2'ye geriyordu).
+   Genislik ekran yuksekliginin %82'sini gecmez: kare gorsel ekrana sigar, 3:2 gorsel de bozulmaz. */
+.popup[role="popup"] { width: 82vh; }
+.popup[role="popup"] img { aspect-ratio: auto; height: auto; }
