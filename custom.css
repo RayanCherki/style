@@ -893,7 +893,7 @@ main > *:not(:has(a[href*="uygulama.marinacasinovip.com"])) {
 /* Header logo: seffaf animasyonlu WebP (panel GIF 200KB limitini asar). 400x100 tek dosya: ekranda 160x40 web /
    128x32 mobil, 2-3x ekrana yeter (eski 1280'lik 5 MB'ti). Yeni dosya @main'de gec gorunmesin diye commit'e sabit. */
 [data-mj="custom-header"] [data-mj="logo"] img {
-  content: url("https://cdn.jsdelivr.net/gh/RayanCherki/style@d4118c325f66983f5b56c6210c96564ac630beec/logo-anim-400.webp") !important;
+  content: url("https://cdn.jsdelivr.net/gh/RayanCherki/style@9434e63e5e69dce55292ecc106ad4ffd1a3b49af/logo-anim-400.webp") !important;
 }
 
 /* Footer (30.11 panel blok yapisi): eski footer-* data-mj'ler kalkti, bloklar data-footer-block-type ile.
