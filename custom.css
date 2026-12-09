@@ -2044,3 +2044,16 @@ button[role="tab"].app-ltr-6ew0xc {
   [data-mj="root-layout"]::before,
   [data-mj="root-layout"]::after { animation: none; }
 }
+
+/* ===== Dokunmatik: basili tutunca iOS'un baglanti onizlemesi / gorsel menusu ve surukleme acilmasin =====
+   Yalniz dokununca acilir. Kaydirmali seritlerde (afisler, oyunlar) onizlemeyi platformun kaydiricisi zaten kapatiyor;
+   burada kalan bolumler: ust bolum, yan menu, kisayol ikonlari, alt bolum, alt gezinme, sponsor gorseli, saglayici logolari (surukleme). */
+:is([data-mj="header"], [data-mj="sidebar"], [data-mj="widget-pages"], [data-mj="footer"], [data-mj="bottom-nav"]) :is(a, img),
+[data-mj="widget-top-providers-item"],
+[data-mj="widget-top-providers-item"] img,
+[data-mj="widget-fixed-image-banner-container"] > img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
