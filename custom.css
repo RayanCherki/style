@@ -1303,11 +1303,13 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
 }
 
 /* ===== Promosyon detay: numarali altin kartlar (musterinin ornek tasarimi, 01.12 secilen: sari) =====
-   Panel metni: <ol> icinde her bolum bir <li> = kart; ilk <p> baslik (<strong>), altinda <ul> maddeler.
+   Panel metni: en ustteki liste (<ol> ya da <ul>) icinde her bolum bir <li> = kart; ilk <p> baslik (<strong>),
+   altinda <ul> maddeler. Panelde madde listesiyle girilen metin (<ul>) de ayni karta donusur: 17.12'de yilbasi
+   cekilisi boyle girilmis, kartsiz ve tablolari tasan duz liste olarak gorunuyordu.
    Rozet numarasini CSS veriyor. Kartlarin arkasinda blur/koyu zemin yok (01.12 istek). */
 /* eski metinlerde listeden once bos paragraf var (~28px): gorsel ile ilk kart arasi bosluk 24px'te kalsin.
    ponytail: listeden onceki ilk paragraf hep bos varsayildi; bir bonusa giris metni yazilirsa bu kurali kaldir */
-[data-mj="promotion-details"] > div > p:first-child:has(+ ol) {
+[data-mj="promotion-details"] > div > p:first-child:has(+ :is(ol, ul)) {
   display: none !important;
 }
 /* mobilde promosyon ici gorsel gizli (baslik kaliyor) */
@@ -1316,7 +1318,7 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
     display: none !important;
   }
 }
-[data-mj="promotion-details"] ol {
+[data-mj="promotion-details"] > div > :is(ol, ul) {
   list-style: none !important;
   counter-reset: kart !important;
   display: grid !important;
@@ -1324,7 +1326,7 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
   margin: 24px 0 0 !important;
   padding: 0 !important;
 }
-[data-mj="promotion-details"] ol > li {
+[data-mj="promotion-details"] > div > :is(ol, ul) > li {
   counter-increment: kart !important;
   list-style: none !important;
   margin: 0 !important;
@@ -1336,12 +1338,12 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
   -webkit-backdrop-filter: blur(10px) !important;
   line-height: 1.6 !important;
 }
-[data-mj="promotion-details"] ol > li > p:first-child {
+[data-mj="promotion-details"] > div > :is(ol, ul) > li > p:first-child {
   margin: 0 0 10px !important;
   padding: 0 !important;
   font-size: 16px !important;
 }
-[data-mj="promotion-details"] ol > li > p:first-child::before {
+[data-mj="promotion-details"] > div > :is(ol, ul) > li > p:first-child::before {
   content: counter(kart);
   display: inline-flex;
   align-items: center;
@@ -1356,22 +1358,22 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
   font-weight: 700;
   vertical-align: 1px;
 }
-[data-mj="promotion-details"] ol > li > p:first-child strong {
+[data-mj="promotion-details"] > div > :is(ol, ul) > li > p:first-child strong {
   color: #fff !important;
   font-weight: 700 !important;
 }
-[data-mj="promotion-details"] ol ul {
+[data-mj="promotion-details"] > div > :is(ol, ul) ul {
   list-style: none !important;
   margin: 0 !important;
   padding: 0 !important;
 }
-[data-mj="promotion-details"] ol ul > li {
+[data-mj="promotion-details"] > div > :is(ol, ul) ul > li {
   position: relative !important;
   list-style: none !important;
   margin: 6px 0 0 !important;
   padding: 0 0 0 18px !important;
 }
-[data-mj="promotion-details"] ol ul > li::before {
+[data-mj="promotion-details"] > div > :is(ol, ul) ul > li::before {
   content: "";
   position: absolute;
   left: 2px;
@@ -1381,35 +1383,42 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
   border-radius: 50%;
   background: #fdbb10;
 }
-[data-mj="promotion-details"] ol ul p {
+[data-mj="promotion-details"] > div > :is(ol, ul) ul p {
   margin: 0 !important;
   padding: 0 !important;
   color: rgba(255, 255, 255, 0.86) !important;
   font-size: 14.5px !important;
 }
-[data-mj="promotion-details"] ol ul strong {
+[data-mj="promotion-details"] > div > :is(ol, ul) ul strong {
   color: #fff !important;
+}
+/* panelin biraktigi bos paragraflar bosluk acmasin; metni olmayan maddenin (dogrudan tabloyla baslayan) noktasi cikmasin */
+[data-mj="promotion-details"] > div > :is(ol, ul) p:empty {
+  display: none !important;
+}
+[data-mj="promotion-details"] > div > :is(ol, ul) ul > li:has(> p:empty:first-child)::before {
+  content: none;
 }
 /* kart icindeki tablo (sadakat, cekim guvence, cekim paylas: miktar -> odul).
    Cerceve tablonun degil, panelin tabloyu sardigi div'in: tablonun kendi alt kenari bazi ekranlarda gorunmuyordu. */
-[data-mj="promotion-details"] ol li > div:has(> table) {
+[data-mj="promotion-details"] > div > :is(ol, ul) li > div:has(> table) {
   max-width: 520px !important;
   margin: 12px 0 0 !important;
   border: 1px solid rgba(253, 187, 16, 0.30) !important;
   border-radius: 10px !important;
   overflow: hidden !important;
 }
-[data-mj="promotion-details"] ol table {
+[data-mj="promotion-details"] > div > :is(ol, ul) table {
   width: 100% !important;
   margin: 0 !important;
   border-collapse: collapse !important;
   border: 0 !important;
 }
-[data-mj="promotion-details"] ol col {
+[data-mj="promotion-details"] > div > :is(ol, ul) col {
   width: auto !important;
 }
-[data-mj="promotion-details"] ol th,
-[data-mj="promotion-details"] ol td {
+[data-mj="promotion-details"] > div > :is(ol, ul) th,
+[data-mj="promotion-details"] > div > :is(ol, ul) td {
   padding: 8px 14px !important;
   text-align: left !important;
   border: 0 !important;
@@ -1418,36 +1427,59 @@ ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] {
   color: rgba(255, 255, 255, 0.86) !important;
   font-style: normal !important;
 }
-[data-mj="promotion-details"] ol th {
+[data-mj="promotion-details"] > div > :is(ol, ul) th {
   background: rgba(253, 187, 16, 0.12) !important;
   color: #fdbb10 !important;
   font-size: 13px !important;
   font-weight: 700 !important;
 }
-[data-mj="promotion-details"] ol tr:last-child td {
+[data-mj="promotion-details"] > div > :is(ol, ul) tr:last-child td {
   border-bottom: 0 !important;
 }
-[data-mj="promotion-details"] ol td + td {
+[data-mj="promotion-details"] > div > :is(ol, ul) td + td {
   color: #fff !important;
   font-weight: 700 !important;
 }
-[data-mj="promotion-details"] ol th p,
-[data-mj="promotion-details"] ol td p {
+/* hucre yazisi rengini/boyutunu hucreden alsin: tablo bir maddenin icindeyse madde yazisinin stili basligi beyaza ceviriyordu */
+[data-mj="promotion-details"] > div > :is(ol, ul) th p,
+[data-mj="promotion-details"] > div > :is(ol, ul) td p {
   margin: 0 !important;
+  color: inherit !important;
+  font-size: inherit !important;
 }
 /* panelden yapistirinca gelen satir ici renk/boyut tek tipi bozmasin */
-[data-mj="promotion-details"] ol [style] {
+[data-mj="promotion-details"] > div > :is(ol, ul) [style] {
   color: inherit !important;
   font-size: inherit !important;
   font-family: inherit !important;
   background-color: transparent !important;
 }
+/* "Diger Promosyonlar" basligi (platformun sayfa sonuna ekledigi serit): duz ince yaziydi;
+   kart basliklariyla ayni agirlik + rozetle ayni altin isaret */
+[data-mj="promotion-details"] > section > p:first-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  color: #fff !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+[data-mj="promotion-details"] > section > p:first-child::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: #fdbb10;
+}
 @media (max-width: 768px) {
-  [data-mj="promotion-details"] ol > li {
+  [data-mj="promotion-details"] > div > :is(ol, ul) > li {
     padding: 14px !important;
   }
-  [data-mj="promotion-details"] ol > li > p:first-child {
+  [data-mj="promotion-details"] > div > :is(ol, ul) > li > p:first-child {
     font-size: 15px !important;
+  }
+  [data-mj="promotion-details"] > section > p:first-child {
+    font-size: 16px !important;
   }
 }
 
@@ -1796,6 +1828,12 @@ span[role="radio"][aria-checked="true"] {
 [data-mj="game-catalog-mobile-category-chip"] span:empty,
 ul[data-mj="promotions-tabs"] button[data-mj="promotions-tabs"] span:empty {
   background-color: currentColor !important;
+}
+
+/* ana sayfa "Turnuvalar" serit basligi platform metni (kucuk harfli); diger serit basliklari panelde buyuk harfle
+   yazili, ayni gorunsun. Kelimede i harfi yok: html lang=en olsa da Turkce buyuk harf sorunu cikmaz. */
+[data-mj="widget-tournament-slider-header"] > p {
+  text-transform: uppercase !important;
 }
 
 /* ===== Ikincil butonlar (TUMU, Tumunu Gor, oklar, arama, Ayrintilari Goster...):
